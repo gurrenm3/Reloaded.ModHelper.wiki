@@ -76,12 +76,13 @@ private void SomeFunction() // pretend this is a hooked game function that chang
     OnHealthChanged.Prefix.Invoke(newHealth); // this causes the mod event to run along with the new value of the the health.
 
     // pretend the actual player health changes here
+    Player.Health = newHealth.value; // the newHealth variable may have changed after being passed into a prefix. Use that value instead.
 
     OnHealthChanged.Postfix.Invoke(newHealth);
 }
 ```
 
-If you notice, the code example above required the use of the ``EventParam<T>`` class. This is needed because a ``Prefix`` should allow for the possibility of changing the original value. That would look like so:
+If you notice, the code example above required the use of the ``EventParam`` class. This is needed because a ``Prefix`` should allow for the possibility of changing the original value. That would look like so:
 
 ```cs
 OnhealthChanged.Prefix += (newValue) => newValue.value = 1000; // change the value to 1000 instead of whatever it would have been otherwise.
@@ -98,3 +99,11 @@ private void MyHealthChangedFunc(EventParam<int> newValue)
     newValue.value = 1000; // change the health to 1000 instead of whatever it was going to be before.
 }
 ```
+
+This is needed because of how C# works. The new player health will be an `int`, a value type. Meaning that if you change it in your hook it *will not* be passed back into the original game function. To combat this we need to use a reference type variable that will keep any changes you make to it. Since classes are reference types in C#, we use the ``EventParam`` class to hold our ``value``, what we want to set the value it. It will hold onto this new value and will successfully pass it back to the game.
+
+You'll also notice in the code example above we used 
+```cs
+Player.Health = newHealth.value;
+```
+This is necessary because in our prefix we changed the value from 100 to 1000. We need to pass that change back to the original game function otherwise it will be like nothing happened. That is the purpose of this line. While it's not necessarily needed to run your ModEventHooks, without it any changes you make to ``newHealth`` will be meaningless since they will not be passed back to the game.
