@@ -111,7 +111,7 @@ This is necessary because in our prefix we changed the value from 100 to 1000. W
 ## Extra info
 
 - It's recommended that you declare your all of your ``EventParam`` as a class variable rather than declaring it within a function. Doing this saves resources since it doesn't need to be recreated every time the function gets called. Can you imagine how bad it would be if one was declared in an update function that ran every frame??? That's basically why you want to avoid the waste in resources and instead just reuse the same instance.
-- Currently ``ModEvent`` and ``ModEventHook`` can support up to 5 parameters, or 5 ``EventParam``. You could do up to something like: 
+- Currently ``ModEvent`` and ``ModEventHook`` can support up to 5 parameters, or 5 ``EventParam``. So you could do up to something like: 
 ```cs
 EventParam<int, bool, char, double, int> someRandomParam = new EventParam<int, bool, char, double, int>();
 ```
