@@ -20,3 +20,4 @@ public class ExampleClass
 
 }
 ```
+Those familiar with C# should be aware of these and capable of using them. The issue is however that if you decide to use them you will need to a decent amount of work to get things going. You'll have to create your own class that inherits from ``Attribute`` and define the logic. After you'll have to figure out how to load it for each type of custom attribute. This isn't all that difficult but it's way too tedious to do every time. This is why the Mod Helper boasts a special Custom Attribute class called ``ModAttrAttribute``
