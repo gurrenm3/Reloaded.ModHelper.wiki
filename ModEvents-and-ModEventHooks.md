@@ -1,6 +1,6 @@
 # ModEvents and ModEventHooks
 
-To better support broadcasting events throughout a mod or multiple mods, the Mod Helper comes with 2 classes, ``ModEvent`` and ``ModEventHook``. They are based on Unity's ``UnityAction`` class due to it's simplicity and easy to understand nature. They are ``Action`` based events, meaning you can use Delegates, Lambdas, and actual functions in your code.
+To better support broadcasting events throughout a mod or multiple mods, the Mod Helper comes with 2 classes, ``ModEvent`` and ``ModEventHook``. They are based on Unity's ``UnityAction`` class due to it's simplicity and easy to understand nature. They are also ``Action`` based events, meaning you can use Delegates, Lambdas, and actual functions in your code.
 
 Here's how it works. Lets say you wanted to make an event that happens every time the player looses health. This event would be called something like ``OnHealthChanged``. Having an event like that is convenient because you can constantly be notified if the health changes, helping your mods be more precise and accurate and possibly even running own code to change how much the health changed. The question is, how do you accomplish this kind of "event"? There are multiple ways to do this in C# but the best way would be one that allowed mod makers of any game to effortlessly create this type of "event" and have it just work, whether it's being used in a single mod or within a giant API mod with a massive amount of dependent mods. This is where ``ModEvent`` and ``ModEventHook`` come in. 
 
@@ -115,3 +115,23 @@ This is necessary because in our prefix we changed the value from 100 to 1000. W
 ```cs
 EventParam<int, bool, char, double, int> someRandomParam = new EventParam<int, bool, char, double, int>();
 ```
+
+## SharedModEvent and SharedModEventHook
+If you are working on a mod that will share code with other mods, like an API, it is best if you separate listeners by mod. Doing this prevents modders from accidentally or maliciously removing listeners from other mods. To this end you can use `SharedModEvent` or `SharedModEventHook`. They function exactly the same as their non-shared counterparts. The main difference is that under the hood, all listeners are separated by mod assembly. With this it would be impossible to get or modify listeners from other mods. With this said ``Invoke`` will still execute every listener from every mod, since this "shared" version is just to prevent messing with mod events and not to prevent firing them off.
+
+## Creating ModEvents and ModEventHooks
+Making your own ModEvents and ModEventHooks is easy. It's best to make them class variables to keep them in scope, and it's best to declare them as ``IModEvent`` or ``IModEventHook``. The reason why is because there are shared and non-shared versions of mod events and mod event hooks. You may change from one to the other at any time. Since both shared and non-shared versions implement the ``IModEvent`` or ``IModEventHook`` interface, you can easily swap implementations without impacting the code for your mod or other mods. 
+
+### ModEvent Example:
+
+```cs
+IModEvent OnMainMenu = new ModEvent();
+IModEvent OnMainMenuShared = new SharedModEvent();
+```
+
+### ModEventHook example
+```cs
+IModEventHook<int> OnHealthChanged = new ModEventHook<int>();
+IModEventHook<int> OnHealthChangedShared = new SharedModEventHook<int>();
+```
+In the examples above you can see how you could create both regular and shared mod events. Its worth noting that you don't need to put "shared" in the name of the variable if it's a shard mod event. I just did that to help illustrate the difference.
