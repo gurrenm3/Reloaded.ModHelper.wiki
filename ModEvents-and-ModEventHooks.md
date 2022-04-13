@@ -5,18 +5,20 @@ To better support broadcasting events throughout a mod or multiple mods, the Mod
 Here's how it works. Lets say you wanted to make an event that happens every time the player looses health. This event would be called something like ``OnHealthChanged``. Having an event like that is convenient because you can constantly be notified if the health changes, helping your mods be more precise and accurate and possibly even running own code to change how much the health changed. The question is, how do you accomplish this kind of "event"? There are multiple ways to do this in C# but the best way would be one that allowed mod makers of any game to effortlessly create this type of "event" and have it just work, whether it's being used in a single mod or within a giant API mod with a massive amount of dependent mods. This is where ``ModEvent`` and ``ModEventHook`` come in. 
 
 
-## Using a ModEvent
+# Using a ModEvent
 You can easily "subscribe" to a mod event in a few different ways. Remember that this is based on C#'s ``Action`` class and therefore you can use delegates, lambda, and actual functions.
 
 The first is using ``AddListener`` or ``RemoveListener``, which looks like so:
 
 ### Lambda syntax:
 
-```OnMainMenu.AddListener(() => Logger.WriteLine("We just reached the main menu!"));```
+```cs
+OnMainMenu.AddListener(() => Logger.WriteLine("We just reached the main menu!"));
+```
 
 ### Function syntax:
 
-```
+```cs
 OnMainMenu.AddListener(MyMainMenuFunc);
 
 private void MyMainMenuFunc()
@@ -30,11 +32,13 @@ If you're more comfortable with programming, you can also use ``+=`` and ``-=`` 
 
 ### Lambda syntax:
 
-```OnMainMenu += () => Logger.WriteLine("We just reached the main menu!");```
+```cs
+OnMainMenu += () => Logger.WriteLine("We just reached the main menu!");
+```
 
 ### Function syntax:
 
-```
+```cs
 OnMainMenu += MyMainMenuFunc;
 
 private void MyMainMenuFunc()
@@ -43,18 +47,54 @@ private void MyMainMenuFunc()
 }
 ```
 
-## Using a ModEventHooks
-ModEventHooks are essentially just 2 connected ModEvents. A ``Prefix`` mod event that's used before some code is run, and a ``Postfix`` mod event that's executed after some code is run. It's intended to be used with actual hooked game functions, and the "some code" i mentioned would be that hooked code. It gives you "before and after" options letting you decide the best time to run your mod's code.
+# Using a ModEventHooks
+ModEventHooks are essentially just 2 connected ModEvents. A ``Prefix`` mod event that's used before some code is run, and a ``Postfix`` mod event that's executed after some code is run. It's intended to be used with actual hooked game functions, and the "some code" I mentioned would be that hooked code. It gives you "before and after" options letting you decide the best time to run your mod's code. You can also use ``ModEventHook.IsFiring`` to tell whether or not we are in between a prefix/postfix, or in other words, if a prefix started but the postfix hasn't finished running.
 
 To use them you'd do exactly what you'd do with a mod event, using AddListener or ``+=`` syntax. However there is one small difference, you need to specify whether you want to attach to the prefix or postfix. 
 
 ### Example:
 
-```
+```cs
 OnHealthChanged.Prefix.AddListener(OnHealthAboutToChange);
 
 private void OnHealthAboutToChange()
 {
     Logger.WriteLine("The health is about to change!!!");
+}
+```
+
+# Passing data into ModEvents and ModEventHooks
+You can also pass important data into your mod events. For example, lets say you wanted to have a ``ModEventHook`` that executed when the player's health changed. You also wanted to pass in what what the new value of the health would be so it can be used in your hook. Here's how you'd do that:
+
+```cs
+EventParam<int> newHealth = new EventParam<int>();  // this is used to pass your value around between mod events.
+IModEventHook<int> OnHealthChanged = new ModEventHook<int>();  // this is the actual mod event hook.
+
+private void SomeFunction() // pretend this is a hooked game function that changes the player's health.
+{
+    newHealth.value = 100; // lets pretend the health is changing to 100. Set newValue to that so we can pass that to our mod events
+    OnHealthChanged.Prefix.Invoke(newHealth); // this causes the mod event to run along with the new value of the the health.
+
+    // pretend the actual player health changes here
+
+    OnHealthChanged.Postfix.Invoke(newHealth);
+}
+```
+
+If you notice, the code example above required the use of the ``EventParam<T>`` class. This is needed because a ``Prefix`` should allow for the possibility of changing the original value. That would look like so:
+
+```cs
+OnhealthChanged.Prefix += (newValue) => newValue.value = 1000; // change the value to 1000 instead of whatever it would have been otherwise.
+```
+
+or like this:
+
+```cs
+OnHealthChanged.Prefix.AddListener(MyHealthChangedFunc);
+
+private void MyHealthChangedFunc(EventParam<int> newValue)
+{
+    Logger.WriteLine($"The health is about to change to: {newValue.value}"); // we can see what it would be if we don't change it.
+    newValue.value = 1000; // change the health to 1000 instead of whatever it was going to be before.
 }
 ```
