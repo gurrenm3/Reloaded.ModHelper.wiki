@@ -4,11 +4,7 @@ This page contains info relating to the ``ModAttrAttribute`` class in the Mod He
 ## Attributes in C#
 Our goal as mod makers is ultimately to write the most powerful and dynamic code we possibly can. It can be difficult to achieve that when there are endless ways to accomplish any given task. One of the solutions you can chose is making your own custom Attributes. An ``Attribute`` is a class built into C# that lets you add unique features to existing code. 
 
-Examples:
-```cs
-[CustomFieldAttribute] // this is the attribute
-public int playerExp;
-```
+Example:
 ```cs
 [CustomFunctionAttribute] // this is the attribute
 public void ExampleMethod()
@@ -16,7 +12,7 @@ public void ExampleMethod()
 
 }
 ```
-Those familiar with C# should be aware of these and capable of using them. The issue is however that if you decide to use them you will need to a decent amount of work to get things going. You'll have to create your own class that inherits from ``Attribute`` and define the logic. After you'll have to figure out how to load it for each type of custom attribute. This isn't all that difficult but it's way too tedious to do every time. This is why the Mod Helper boasts a special Custom Attribute class called ``ModAttrAttribute``
+In the example above, we have a custom attribute called ``CustomFunctionAttribute``. This attribute adds some custom behavior to our function and it can be really useful depending on what we want to do. Those familiar with C# should be aware of them and capable of using them. The issue is however that if you decide to use them you will need to a decent amount of work to get things going. You'll have to create your own class that inherits from ``Attribute`` and define the logic. After you'll have to figure out how to load it for each type of custom attribute. This isn't all that difficult but it's way too tedious to do every time. This is why the Mod Helper boasts a special Custom Attribute class called ``ModAttrAttribute``
 
 ## ModAttrAttribute
 ``ModAttrAttribute`` is a custom Attribute class built into the mod helper. It is an ``abstract`` class that must be inherited to be used. Doing so gives the ``ModAttributeLoader`` the ability to see your custom attribute and automatically load it. Using this abstract class requires you to implement an ``OnAttributeLoaded`` method. When the ModAttributeLoader loads all custom ModAttributes, it automatically calls this ``OnAttributeLoaded`` method, allowing mod makers to specify what should happen when this attribute gets recognized. Effectively what you're left with is a custom Attribute class that is automatically loaded for you *and* makes it pathetically easy to control what it should do when it's loaded.
