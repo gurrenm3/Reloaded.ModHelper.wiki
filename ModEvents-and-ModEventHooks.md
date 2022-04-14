@@ -19,7 +19,7 @@ IModEvent OnMainMenuShared = new SharedModEvent();
 IModEventHook<int> OnHealthChanged = new ModEventHook<int>();
 IModEventHook<int> OnHealthChangedShared = new SharedModEventHook<int>();
 ```
-In the examples above you can see how you could create both regular and shared mod events. Its worth noting that you don't need to put "shared" in the name of the variable if it's a shard mod event. I just did that to help illustrate the difference.
+In the examples above you can see how you could create both regular and shared mod events. Its worth noting that you don't need to put "shared" in the name of the variable if it's a shard mod event. I just did that to help illustrate the difference in this specific example.
 
 # Using a ModEvent
 You can easily "subscribe" to a mod event in a few different ways. Remember that this is based on C#'s ``Action`` class and therefore you can use delegates, lambda, and actual functions.
