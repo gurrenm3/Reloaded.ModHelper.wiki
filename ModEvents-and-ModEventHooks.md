@@ -83,17 +83,29 @@ private void OnHealthAboutToChange()
 You can also pass important data into your mod events. For example, lets say you wanted to have a ``ModEventHook`` that executed when the player's health changed. You also wanted to pass in what what the new value of the health would be so it can be used in your hook. Here's how you'd do that:
 
 ```cs
-EventParam<int> newHealth = new EventParam<int>();  // this is used to pass your value around between mod events.
-IModEventHook<int> OnHealthChanged = new ModEventHook<int>();  // this is the actual mod event hook.
+// this is used to pass your value around between mod events.
+EventParam<int> newHealth = new EventParam<int>();
 
-private void SomeFunction() // pretend this is a hooked game function that changes the player's health.
+// this is the actual mod event hook.
+IModEventHook<int> OnHealthChanged = new ModEventHook<int>();
+
+// pretend this is a hooked game function that changes the player's health.
+private void SomeFunction()
 {
-    newHealth.value = 100; // lets pretend the health is changing to 100. Set newValue to that so we can pass that to our mod events
-    OnHealthChanged.Prefix.Invoke(newHealth); // this causes the mod event to run along with the new value of the the health.
+    // lets pretend the health is changing to 100. Set newValue to that so we can pass that to our mod events
+    newHealth.value = 100; 
 
-    // pretend the actual player health changes here
-    Player.Health = newHealth.value; // the newHealth variable may have changed after being passed into a prefix. Use that value instead.
+    // this causes the Prefix mod event to run along with the new value of the the health.
+    OnHealthChanged.Prefix.Invoke(newHealth); 
 
+
+    // pretend the actual player health changes here //
+
+
+    // the newHealth variable may have changed after being passed into a prefix. Use that value instead.
+    Player.Health = newHealth.value;
+
+    // This invokes the Postfix mod event, after the health was changed.
     OnHealthChanged.Postfix.Invoke(newHealth);
 }
 ```
