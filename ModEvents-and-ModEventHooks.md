@@ -113,7 +113,8 @@ private void SomeFunction()
 If you notice, the code example above required the use of the ``EventParam`` class. This is needed because a ``Prefix`` should allow for the possibility of changing the original value. That would look like so:
 
 ```cs
-OnhealthChanged.Prefix += (newValue) => newValue.value = 1000; // change the value to 1000 instead of whatever it would have been otherwise.
+// change the value to 1000 instead of whatever it would have been otherwise.
+OnhealthChanged.Prefix += (newValue) => newValue.value = 1000;
 ```
 
 or like this:
@@ -123,8 +124,11 @@ OnHealthChanged.Prefix.AddListener(MyHealthChangedFunc);
 
 private void MyHealthChangedFunc(EventParam<int> newValue)
 {
-    Logger.WriteLine($"The health is about to change to: {newValue.value}"); // we can see what it would be if we don't change it.
-    newValue.value = 1000; // change the health to 1000 instead of whatever it was going to be before.
+    // we can see what it would be if we don't change it.
+    Logger.WriteLine($"The health is about to change to: {newValue.value}");
+
+    // change the health to 1000 instead of whatever it was going to be before.
+    newValue.value = 1000;
 }
 ```
 
