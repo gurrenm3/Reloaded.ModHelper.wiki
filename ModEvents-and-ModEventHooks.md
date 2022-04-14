@@ -92,7 +92,7 @@ IModEventHook<int> OnHealthChanged = new ModEventHook<int>();
 // pretend this is a hooked game function that changes the player's health.
 private void SomeFunction()
 {
-    // lets pretend the health is changing to 100. Set newValue to that so we can pass that to our mod events
+    // Pretend the health is changing to 100. Set newValue to that so we can pass that to our mod events
     newHealth.value = 100; 
 
     // this causes the Prefix mod event to run along with the new value of the the health.
