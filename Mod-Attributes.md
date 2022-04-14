@@ -32,3 +32,32 @@ public class MyClass
 }
 ```
 Attributes are so nice because simply adding ``[CreateNew]`` will cause everything else to happen automatically. It is extremely convenient, which is why the mod helper has so much support for them.
+
+## Dependencies
+Some mod attributes may depend on others. For example, lets say I had 3 classes using the ``[CreateNew]`` attribute mentioned above. Each one depended on the last one in order to function properly. To make this work, the mod helper lets you specify which ones should be loaded before this one.
+
+Example:
+```cs
+// this has no dependencies and will not load in any specific order
+[CreateNew]
+public class Player
+{
+
+}
+```
+```cs
+// this depends on Player, therefore it must be loaded first
+[CreateNew(dependencies: typeof(Player))]
+public class Inventory
+{
+
+}
+```
+```cs
+// this depends on Player and Inventory, therefore they must be loaded first
+[CreateNew(typeof(Player), typeof(Inventory))]
+public class InventoryItem
+{
+
+}
+```
