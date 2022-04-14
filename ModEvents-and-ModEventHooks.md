@@ -134,7 +134,7 @@ private void MyHealthChangedFunc(EventParam<int> newValue)
 
 This is needed because of how C# works. The new player health will be an `int`, a value type. Meaning that if you change it in your hook it *will not* be passed back into the original game function. To combat this we need to use a reference type variable that will keep any changes you make to it. Since classes are reference types in C#, we use the ``EventParam`` class to hold our ``value``, what we want to set the value it. It will hold onto this new value and will successfully pass it back to the game.
 
-You'll also notice in the code a few examples above we used 
+You'll also notice in the code a few examples above we used:
 ```cs
 // the newHealth variable may have changed after being passed into a prefix. Use that value instead.
 Player.Health = newHealth.value;
