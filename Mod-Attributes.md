@@ -12,7 +12,7 @@ public void ExampleMethod()
 
 }
 ```
-In the example above, we have a custom attribute called ``CustomFunctionAttribute``. This attribute adds some custom behavior to our function and it can be really useful depending on what we want to do. Those familiar with C# should be aware of them and capable of using them. The issue is however that if you decide to use them you will need to a decent amount of work to get things going. You'll have to create your own class that inherits from ``Attribute`` and define the logic. After you'll have to figure out how to load it for each type of custom attribute. This isn't horribly difficult but it does require about an hour of prep work and is way too tedious to do every time. This is why the Mod Helper boasts a special Custom Attribute class called ``ModAttrAttribute``
+In the example above, we have a custom attribute called ``CustomFunctionAttribute``. This attribute adds some custom behavior to our function and it can be really useful depending on what we want to do. Those familiar with C# should be aware of them and capable of using them. The issue is however that if you decide to use them you will need to a decent amount of work to get things going. You'll have to create your own class that inherits from ``Attribute`` and define the logic. After you'll have to figure out how to load it for each type of custom attribute. This isn't horribly difficult but it does require about an hour of prep work to do well and is way too tedious to do every time. This is why the Mod Helper boasts a special Custom Attribute class called ``ModAttrAttribute``
 
 ## ModAttrAttribute
 ``ModAttrAttribute`` is a custom Attribute class built into the mod helper. It is an ``abstract`` class that must be inherited to be used. Doing so gives the ``ModAttributeLoader`` the ability to see your custom attribute and automatically load it. Using this abstract class requires you to implement an ``OnAttributeLoaded`` method. When the ModAttributeLoader loads all custom ModAttributes, it automatically calls this ``OnAttributeLoaded`` method, allowing mod makers to specify what should happen when this attribute gets recognized. Effectively what you're left with is a custom Attribute class that is automatically loaded for you *and* makes it pathetically easy to control what it should do when it's loaded.
@@ -21,5 +21,14 @@ If you're mod has a class that inherits from ``ReloadedMod``, the ModAttributeLo
 
 Example:
 ```cs
-
+bool isSuccess = TryGetModAttribute<CreateNewAttribute>(out var attributeInstance);
 ```
+The example above is using one of the custom attributes that use ``ModAttrAttribute`` and is provided by the mod helper. With this, adding ``[CreateNew]`` to any class will automatically cause it to create a new instance of the class. This can be extremely useful if you're working on a big project and want certain classes to automatically instantiate. Below is an example of using this attribute:
+```cs
+[CreateNew]
+public class MyClass
+{
+
+}
+```
+Attributes are so nice because simply adding ``[CreateNew]`` will cause everything else to happen automatically. It is extremely convenient, which is why the mod helper has so much support for them.
