@@ -136,7 +136,8 @@ This is needed because of how C# works. The new player health will be an `int`, 
 
 You'll also notice in the code example above we used 
 ```cs
-Player.Health = newHealth.value; // the newHealth variable may have changed after being passed into a prefix. Use that value instead.
+// the newHealth variable may have changed after being passed into a prefix. Use that value instead.
+Player.Health = newHealth.value;
 ```
 This is necessary because in our prefix we changed the value from 100 to 1000. We need to somehow pass that change back to the game otherwise it will be like nothing happened. That is the purpose of this line. There are multiple ways you can accomplish this but at the end of the day you just need to somehow accept the changed value. While it's not necessarily needed to run your ModEventHooks, without it any changes you make to ``newHealth`` will be meaningless since they will not be passed back to the game.
 
