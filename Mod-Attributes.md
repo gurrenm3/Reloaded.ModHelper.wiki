@@ -38,7 +38,7 @@ Some mod attributes may depend on others. For example, lets say I had 3 classes 
 
 Example:
 ```cs
-// this has no dependencies and will not load in any specific order
+// this has no dependencies
 [CreateNew]
 public class Player
 {
@@ -54,7 +54,7 @@ public class Inventory
 }
 ```
 ```cs
-// this depends on Player and Inventory, therefore they must be loaded after both of them
+// this depends on Player and Inventory, therefore this must be loaded after both of them
 [CreateNew(typeof(Player), typeof(Inventory))]
 public class InventoryItem
 {
