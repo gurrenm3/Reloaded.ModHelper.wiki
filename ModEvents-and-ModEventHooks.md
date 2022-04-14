@@ -44,7 +44,7 @@ private void MyMainMenuFunc()
 ```
 -----
 
-If you're more comfortable with programming, you can also use ``+=`` and ``-=`` syntax to add or remove listeners.
+If you're more comfortable with programming, you may like using ``+=`` and ``-=`` syntax to add or remove listeners.
 
 ### Lambda syntax:
 
