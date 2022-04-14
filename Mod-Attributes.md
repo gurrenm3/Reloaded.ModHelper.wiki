@@ -61,3 +61,4 @@ public class InventoryItem
 
 }
 ```
+The code examples above illustrate several classes using the ``CreateNew`` ModAttribute provided by the mod helper. Player will be loaded first since the other two depend on it. It's worth noting that when I say "loaded first" I mean any and all ``ModAttrAttribute`` in the Player class will be loaded first, and once all of them have finished (including any nested dependencies they may have), then the rest will load. Additionally, any ``ModAttrAttribute`` without any dependencies will be loaded first in no particular order. This is because it's not only easier to code under the hood, but because the first dependent will always have zero dependencies, the ``Player`` example above shows this well.
