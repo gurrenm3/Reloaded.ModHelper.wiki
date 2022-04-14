@@ -17,7 +17,7 @@ In the example above, we have a custom attribute called ``CustomFunctionAttribut
 ## ModAttrAttribute
 ``ModAttrAttribute`` is a custom Attribute class built into the mod helper. It is an ``abstract`` class that must be inherited to be used. Doing so gives the ``ModAttributeLoader`` the ability to see your custom attribute and automatically load it. Using this abstract class requires you to implement an ``OnAttributeLoaded`` method. When the ModAttributeLoader loads all custom ModAttributes, it automatically calls this ``OnAttributeLoaded`` method, allowing mod makers to specify what should happen when this attribute gets recognized. Effectively what you're left with is a custom Attribute class that is automatically loaded for you *and* makes it pathetically easy to control what it should do when it's loaded.
 
-If you're mod has a class that inherits from ``ReloadedMod``, the ModAttributeLoader is automatically used on your behalf to load any ``ModAttrAttribute`` for you. The loaded attributes are then stored in a list ``ReloadedMod.LoadedModAttributes``. You can also use ``ReloadedMod.TryGetModAttribute()`` to try getting a loaded ``ModAttrAttriubte`` while casting it to it's respective class.
+If your mod has a class that inherits from ``ReloadedMod``, the ModAttributeLoader is automatically used on your behalf to load any ``ModAttrAttribute`` for you. The loaded attributes are then stored in a list ``ReloadedMod.LoadedModAttributes``. You can also use ``ReloadedMod.TryGetModAttribute()`` to try getting a loaded ``ModAttrAttriubte`` while casting it to it's respective class.
 
 Example:
 ```cs
