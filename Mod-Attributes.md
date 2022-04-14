@@ -46,7 +46,7 @@ public class Player
 }
 ```
 ```cs
-// this depends on Player, therefore it must be loaded first
+// this depends on Player, therefore it must be loaded after Player
 [CreateNew(dependencies: typeof(Player))]
 public class Inventory
 {
@@ -54,7 +54,7 @@ public class Inventory
 }
 ```
 ```cs
-// this depends on Player and Inventory, therefore they must be loaded first
+// this depends on Player and Inventory, therefore they must be loaded after both of them
 [CreateNew(typeof(Player), typeof(Inventory))]
 public class InventoryItem
 {
